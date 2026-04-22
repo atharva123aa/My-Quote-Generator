@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Quote Generator</title>
+    <style>
+        /* Just settin up the basic pagee colors */
+        body {
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            /* centering everything is easiest */
+            margin-top: 50px;
+        }
+
+        /* The main card holding the quote */
+        #main-box {
+            background-color: white;
+            border: 5px ridge gray;
+            /* I just discovered ridge borders, looks cool */
+            width: 400px;
+            margin: 0 auto;
+            /* found this trick online to center and my number8888 always win   a div */
+            padding: 30px;
+            box-shadow: 5px 5px 10px #888888;
+        }
+
+        .quote-text {
+            font-size: 22px;
+            color: darkblue;
+            font-weight: bold;
+        }
+
+        .author-text {
+            font-size: 16px;
+            font-style: italic;
+            color: gray;
+            margin-top: 10px;
+        }
+
+        /* trying to make the buttons look decent */
+        button {
+            background-color: orange;
+            color: white;
+            padding: 10px 15px;
+            font-size: 16px;
+            margin: 10px 5px;
+            border: 2px solid black;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: red;
+            /* active state when mouse is over it */
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Daily Inspiration!</h1>
+
+    <div id="main-box">
+        <p class="quote-text" id="theQuote">"Click the button below to get inspired!"</p>
+        <p class="author-text" id="theAuthor">- The Internet</p>
+
+        <br> <button onclick="getNewQuote()">Get New Quote</button>
+        <button onclick="copyToClipboard()" id="copyBtn">Copy Text</button>
+    </div>
+
+    <script>
+        // Making a list of quotes. Arrays are cool.
+        var quotesList = [
+            "Be yourself; everyone else is already taken.",
+            "Two things are infinite: the universe and human stupidity; and I'm not sure about the universe.",
+            "Be the change that you wish to see in the world.",
+            "If you tell the truth, you don't have to remember anything.",
+            "Always forgive your enemies ; nothing annoys them so much."
+        ];
+
+        // Making a separate list for authors so they match up with the quotes above
+        // I think there's a better way to do this but this works for now
+        var authorsList = [
+            "Oscar Wilde",
+            "Albert Einstein",
+            "Mahatma Gandhi",
+            "Mark Twain",
+            "Oscar Wilde"
+        ];
+
+        function getNewQuote() {
+            // get a random number based on how many quotes I have
+            var randomNum = Math.floor(Math.random() * quotesList.length);
+
+            // I couldn't figure out smooth fading, so I'm doing a hacky blink effect
+            // First, make the text disappear...
+            document.getElementById("theQuote").innerHTML = "...";
+            document.getElementById("theAuthor").innerHTML = "";
+
+            // Then wait 300 milliseconds and show the new quote so it feels like it "loaded"
+            setTimeout(function () {
+                // I have to add the quote marks back in manually here
+                document.getElementById("theQuote").innerHTML = '"' + quotesList[randomNum] + '"';
+                document.getElementById("theAuthor").innerHTML = "- " + authorsList[randomNum];
+            }, 300);
+        }
+
+        function copyToClipboard() {
+            // grab the text from the screen
+            var q = document.getElementById("theQuote").innerText;
+            var a = document.getElementById("theAuthor").innerText;
+
+            // paste them together
+            var fullText = q + " " + a;
+
+            // Got this clipboard code from a tutorial, hope it works!
+            navigator.clipboard.writeText(fullText);
+
+            // A simple alert is way easier than changing the button text and changing it back
+            alert("Copied! \n\n" + fullText);
+        }
+    </script>
+
+</body>
+
+</html>
